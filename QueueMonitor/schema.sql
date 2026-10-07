@@ -1,5 +1,5 @@
 /* (Beta) Export of data model QueueMonitor of the subject dataModel.QueueManagement for a PostgreSQL database. Pending translation of enumerations and multityped attributes */
-CREATE TYPE serviceStatus_type AS ENUM ('Closed', 'Open', 'Suspended');
+CREATE TYPE QueueMonitor_serviceStatus_type AS ENUM ('Closed', 'Open', 'Suspended');
 CREATE TYPE QueueMonitor_type AS ENUM ('QueueMonitor');
 CREATE TABLE QueueMonitor (
   "address" JSON,
@@ -23,7 +23,7 @@ CREATE TABLE QueueMonitor (
   "seeAlso" JSON,
   "serviceId" TEXT,
   "serviceName" TEXT,
-  "serviceStatus" serviceStatus_type,
+  "serviceStatus" QueueMonitor_serviceStatus_type,
   "serviceStatusNote" TEXT,
   "source" TEXT,
   "ticketServed" NUMERIC,
