@@ -1,52 +1,205 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    QueueMonitor: 
-      $ref: "https://smart-data-models.github.io/dataModel.QueueManagement/QueueMonitor/model.yaml#/QueueMonitor"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.QueueManagement/QueueMonitor/swagger.yaml
 info:
-  description:  |
-    An office counter queue system on a daily run. First Version from synchronicity project
   title: QueueMonitor
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - QueueMonitor
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.QueueManagement/QueueMonitor/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.QueueManagement/QueueMonitor/examples/example-normalized.jsonld"
+  description: An office counter queue system on a daily run. First Version from synchronicity project
+  version: 0.0.1
+externalDocs:
+  description: QueueMonitor data model
+  url: https://github.com/smart-data-models/dataModel.QueueManagement/tree/master/QueueMonitor
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getQueueMonitorEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - QueueMonitor
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/QueueMonitor'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.QueueManagement/QueueMonitor/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:QueueMonitor:id:SIHJ:22618237
+                    type: QueueMonitor
+                    address:
+                      streetAddress: Plaza de la Catedral s/n
+                      addressLocality: Leon
+                      addressRegion: Castilla y Leon
+                      addressCountry: Spain
+                      postalCode: '24001'
+                      postOfficeBoxNumber: ''
+                      areaServed: City Center.
+                    alternateName: Cathedral queue
+                    areaServed: City Center
+                    dataProvider: ''
+                    dateCreated: '2021-03-22T11:10:04Z'
+                    dateModified: '2021-03-22T11:10:05Z'
+                    description: Queue system of the tourist attraction of Leon Cathedral for allowing a limited visitors inside the building
+                    lastTicketIssued: 33
+                    lastTicketIssuedLabel: C-33
+                    linePriority: 1
+                    localId: system-1
+                    location:
+                      type: Point
+                      coordinates:
+                      - 42.605556
+                      - -5.57
+                    name: Queue system of the tourist attraction of Leon Cathedral
+                    officeName: Tourist Office
+                    owner:
+                    - urn:ngsi-ld:QueueMonitor:items:TLDV:47467690
+                    - urn:ngsi-ld:QueueMonitor:items:JTAO:46330396
+                    queueLine: Groups line.
+                    scheduleTime: '2021-02-21T12:47:04Z'
+                    seeAlso:
+                    - urn:ngsi-ld:QueueMonitor:items:SHMV:05050086
+                    - urn:ngsi-ld:QueueMonitor:items:QQJP:06476874
+                    serviceId: Cathedral-reservations-visit-1
+                    serviceName: Visit reservations.
+                    serviceStatus: Open
+                    serviceStatusNote: ''
+                    source: ''
+                    ticketServed: 45
+                    ticketServedLabel: C-45
+                    ticketsToServe: 12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.QueueManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.QueueManagement/QueueMonitor/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:QueueMonitor:id:SIHJ:22618237
+                    type: QueueMonitor
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: Plaza de la Catedrla s/n
+                        addressLocality: Leon
+                        addressRegion: Castilla y Leon
+                        addressCountry: Spain
+                        postalCode: '24001'
+                        postOfficeBoxNumber: ''
+                        areaServed: City Center.
+                    alternateName:
+                      type: Property
+                      value: Cathedral queue
+                    areaServed:
+                      type: Property
+                      value: City Center
+                    dataProvider:
+                      type: Property
+                      value: ''
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-03-22T11:10:04Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-03-22T11:10:05Z'
+                    description:
+                      type: Property
+                      value: Queue system of the tourist attraction of Leon Cathedral for allowing a limited visitors inside the building
+                    lastTicketIssued:
+                      type: Property
+                      value: 33
+                    lastTicketIssuedLabel:
+                      type: Property
+                      value: C-33
+                    linePriority:
+                      type: Property
+                      value: 1
+                    localId:
+                      type: Property
+                      value: system-1
+                    location:
+                      type: Property
+                      value:
+                        type: Point
+                        coordinates:
+                        - 42.605556
+                        - -5.57
+                    name:
+                      type: Property
+                      value: Queue system of the tourist attraction of Leon Cathedral
+                    officeName:
+                      type: Property
+                      value: Tourist Office
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:QueueMonitor:items:TLDV:47467690
+                      - urn:ngsi-ld:QueueMonitor:items:JTAO:46330396
+                    queueLine:
+                      type: Property
+                      value: Groups line.
+                    scheduleTime:
+                      type: Property
+                      value: '2021-02-21T12:47:04Z'
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:QueueMonitor:items:SHMV:05050086
+                      - urn:ngsi-ld:QueueMonitor:items:QQJP:06476874
+                    serviceId:
+                      type: Property
+                      value: Cathedral-reservations-visit-1
+                    serviceName:
+                      type: Property
+                      value: Visit reservations.
+                    serviceStatus:
+                      type: Property
+                      value: Open
+                    serviceStatusNote:
+                      type: Property
+                      value: ''
+                    source:
+                      type: Property
+                      value: ''
+                    ticketServed:
+                      type: Property
+                      value: 45
+                    ticketServedLabel:
+                      type: Property
+                      value: C-45
+                    ticketsToServe:
+                      type: Property
+                      value: 12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.QueueManagement/master/context.jsonld
+components:
+  schemas:
+    QueueMonitor:
+      $ref: https://smart-data-models.github.io/dataModel.QueueManagement/QueueMonitor/model.yaml#/QueueMonitor
